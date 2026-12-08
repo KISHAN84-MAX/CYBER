@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile with role, awareness progress, and PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "username": { "type": "string", "description": "Exactly 5 characters" },
+        "email": { "type": "string" },
+        "mobile": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN"] },
+        "awarenessScore": { "type": "integer" },
+        "completedModules": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "fullName", "username", "email", "mobile", "role", "awarenessScore", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique 5-character username reservation mapping to userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit backend admin privilege marker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "grantedAt"]
+    },
+    "AwarenessTip": {
+      "title": "AwarenessTip",
+      "description": "Daily and evergreen cybersecurity awareness tips.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "priority", "published", "createdAt", "updatedAt"]
+    },
+    "SafetyGuide": {
+      "title": "SafetyGuide",
+      "description": "Detailed cybersecurity safety guide article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "readTimeMinutes": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "content", "category", "readTimeMinutes", "published", "updatedAt"]
+    },
+    "CyberAlert": {
+      "title": "CyberAlert",
+      "description": "Real-time cybercrime alert and fraud warning broadcast.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "severity": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "category": { "type": "string" },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "severity", "category", "published", "publishedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Cybersecurity assessment multiple-choice question.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "options": { "type": "array" },
+        "correctAnswerIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "category": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "options", "correctAnswerIndex", "explanation", "category", "published", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Completed user quiz attempt and score record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "score", "totalQuestions", "percentage", "completedAt"]
+    },
+    "IncidentReport": {
+      "title": "IncidentReport",
+      "description": "User-submitted cybercrime awareness incident log (no secrets/OTPs/PINs).",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string" },
+        "userId": { "type": "string" },
+        "incidentType": { "type": "string" },
+        "description": { "type": "string" },
+        "incidentDate": { "type": "string" },
+        "financialLoss": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "Resolved"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "userId", "incidentType", "description", "incidentDate", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated to owner and admins."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique 5-character username reservations."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit backend admin role documents."
+    },
+    "/awareness_tips/{tipId}": {
+      "schema": { "$ref": "#/entities/AwarenessTip" },
+      "description": "Cybersecurity tips managed by admins and read by signed-in users."
+    },
+    "/safety_guides/{guideId}": {
+      "schema": { "$ref": "#/entities/SafetyGuide" },
+      "description": "Detailed safety guides managed by admins and read by signed-in users."
+    },
+    "/cyber_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/CyberAlert" },
+      "description": "Live cybercrime alerts published by admins."
+    },
+    "/quiz_questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestion" },
+      "description": "Quiz questions managed by admins."
+    },
+    "/quiz_results/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Per-user quiz attempt results."
+    },
+    "/incident_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/IncidentReport" },
+      "description": "User incident reports viewable by owner and admins."
+    }
+  }
+}

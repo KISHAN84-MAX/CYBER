@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Cyber Safety</string>
+    <string name="app_full_title">CYBER SAFETY AND DIGITAL FRAUD AWARENESS APP</string>
+    <string name="helpline_number">1930</string>
+    <string name="cybercrime_portal_url">https://cybercrime.gov.in</string>
+    <string name="upi_critical_warning">Never share your OTP, UPI PIN, CVV, or banking password with anyone. Receiving money through UPI does NOT require entering your UPI PIN.</string>
+    <string name="reporting_disclaimer">Note: Submitting an incident log in this app helps track awareness cases locally and in your account history. It does NOT automatically file an official police complaint or FIR. For official financial fraud reporting, immediately call 1930 or visit https://cybercrime.gov.in.</string>
+    <string name="fake_news_disclaimer">Confidence Limitation: Automated linguistic and URL checks only flag common misinformation patterns. They cannot definitively prove whether a claim is true or false. Always verify independently using trusted fact-checking sources.</string>
+    <string name="footprint_disclaimer">Privacy Scope: This tool locally inspects only the text you voluntarily paste above. It does not scan the internet, search social networks, or access private accounts.</string>
+</resources>
